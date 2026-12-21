@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قهوة نَفس | Nafas Coffee - عمّان</title>
+    <!-- خطوط عربية فاخرة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- المتغيرات والألوان الأساسية --- */
+        :root {
+            --bg-cream: #F8F3EC;
+            --bg-card: #FFFFFF;
+            --espresso: #2B1B14;
+            --espresso-light: #432C21;
+            --gold: #C69C6D;
+            --gold-hover: #B08454;
+            --text-dark: #2C221E;
+            --text-muted: #6E5D55;
+            --border-soft: #E5D9C8;
+            --shadow: 0 12px 32px rgba(43, 27, 20, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* --- الشريط العلوي (Navbar) --- */
+        header {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(43, 27, 20, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(198, 156, 109, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--bg-cream);
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .logo-ar {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #FFF;
+        }
+
+        .logo-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #EAE0D5;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* زر القائمة للجوال */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.4rem 0.65rem;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* --- الواجهة الرئيسية (Hero Section) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 7rem 1.5rem 4rem;
+            background: 
+                radial-gradient(circle at top left, rgba(198, 156, 109, 0.22), transparent 45%),
+                linear-gradient(160deg, rgba(28, 17, 12, 0.88), rgba(43, 27, 20, 0.78)),
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: #FFF;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 780px;
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid rgba(198, 156, 109, 0.6);
+            color: var(--gold);
+            padding: 0.35rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            background: rgba(43, 27, 20, 0.5);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: clamp(1.05rem, 2vw, 1.25rem);
+            color: #E5D9C8;
+            margin-bottom: 2.5rem;
+            max-width: 620px;
+            margin-inline: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--espresso);
+            box-shadow: 0 8px 24px rgba(198, 156, 109, 0.35);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(198, 156, 109, 0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #FFF;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* --- تنسيق عام للأقسام --- */
+        section {
+            padding: 5.5rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.2rem;
+        }
+
+        .section-subtitle {
+            color: var(--gold-hover);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+            color: var(--espresso);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.7rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        /* --- قسم المنيو (Menu Section) --- */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-soft);
+            color: var(--espresso);
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--gold);
+        }
+
+        .tab-btn.active {
+            background: var(--espresso);
+            color: var(--gold);
+            border-color: var(--espresso);
+            box-shadow: 0 6px 18px rgba(43, 27, 20, 0.2);
+        }
+
+        .menu-grid {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.5rem;
+            animation: fadeUp 0.45s ease;
+        }
+
+        .menu-grid.active {
+            display: grid;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(43, 27, 20, 0.03);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-info h3 {
+            font-size: 1.18rem;
+            color: var(--espresso);
+            margin-bottom: 0.35rem;
+            font-weight: 700;
+        }
+
+        .menu-info p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .menu-price {
+            background: #F4ECE1;
+            color: var(--espresso);
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.85rem;
+            border-radius: 10px;
+            white-space: nowrap;
+            border: 1px solid rgba(198, 156, 109, 0.4);
+        }
+
+        /* --- قسم عن المقهى + ساعات العمل --- */
+        .about-section {
+            background-color: var(--espresso);
+            color: #F4ECE1;
+            position: relative;
+        }
+
+        .about-section .section-title {
+            color: #FFF;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: var(--gold);
+            font-size: 1.55rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: #E2D5C5;
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .features-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(198, 156, 109, 0.25);
+            border-radius: 14px;
+            padding: 1.1rem 0.9rem;
+            text-align: center;
+        }
+
+        .feature-box strong {
+            display: block;
+            color: var(--gold);
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-box span {
+            font-size: 0.86rem;
+            color: #D8C7B4;
+        }
+
+        .hours-card {
+            background: #352219;
+            border: 1px solid rgba(198, 156, 109, 0.4);
+            border-radius: var(--radius);
+            padding: 2.2rem;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .hours-card h4 {
+            font-size: 1.35rem;
+            color: var(--gold);
+            margin-bottom: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.85rem 0;
+            border-bottom: 1px dashed rgba(229, 217, 200, 0.2);
+            font-size: 1rem;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-time {
+            color: var(--gold);
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        /* --- قسم الموقع والتواصل (Location & WhatsApp) --- */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .location-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius);
+            padding: 2.4rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #F4ECE1;
+            color: var(--espresso);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(198, 156, 109, 0.45);
+        }
+
+        .info-item h4 {
+            color: var(--espresso);
+            font-size: 1.05rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #FFF;
+            width: 100%;
+            margin-top: 1rem;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1EBE5A;
+            transform: translateY(-2px);
+        }
+
+        .map-box {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow);
+            min-height: 330px;
+            background: #E9DEC9;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 330px;
+            border: 0;
+        }
+
+        /* --- التذييل (Footer) --- */
+        footer {
+            background: #1C110C;
+            color: #CFC1B0;
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(198, 156, 109, 0.2);
+        }
+
+        footer span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* --- حركات بسيطة --- */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- التجاوب مع الجوال --- */
+        @media (max-width: 900px) {
+            .about-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: var(--espresso);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1.2rem;
+                border-bottom: 1px solid rgba(198, 156, 109, 0.3);
+            }
+
+            nav ul.open {
+                display: flex;
+            }
+
+            .features-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. الشريط العلوي -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">☕</div>
+                <div class="logo-text">
+                    <span class="logo-ar">قهوة نَفس</span>
+                    <span class="logo-en">NAFAS COFFEE</span>
+                </div>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+
+            <nav>
+                <ul id="navLinks">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#menu">المنيو</a></li>
+                    <li><a href="#about">عن المقهى</a></li>
+                    <li><a href="#location">الموقع والتواصل</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. الواجهة الرئيسية (Hero Section) -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">محمصة ومقهى مختص • عمّان</div>
+            <h1>كل فنجان يحمل <span>نَفَساً</span> من الدفء والأصالة</h1>
+            <p>
+                في قلب عمّان، نختار لك أجود محاصيل القهوة المختصة ونحمصها بشغف لنقدم لك تجربة استثنائية تمزج بين الهدوء، الفخامة، والطعم المتوازن.
+            </p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn btn-gold">تصفح المنيو ↓</a>
+                <a href="#location" class="btn btn-outline">زورونا في عمّان</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. قسم المنيو -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">قائمة المشروبات والحلويات</span>
+                <h2 class="section-title">اختر مزاجك اليوم</h2>
+            </div>
+
+            <!-- أزرار التبديل بين الأقسام -->
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-target="hot">☕ قهوة ساخنة</button>
+                <button class="tab-btn" data-target="cold">🧊 قهوة باردة</button>
+                <button class="tab-btn" data-target="desserts">🍰 حلويات</button>
+            </div>
+
+            <!-- قسم القهوة الساخنة -->
+            <div id="hot" class="menu-grid active">
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>إسبريسو مزدوج</h3>
+                        <p>استخلاص غني ومتوازن من محصولنا الإثيوبي والبرازيلي.</p>
+                    </div>
+                    <div class="menu-price">2.25 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>فلات وايت</h3>
+                        <p>طبقة حليب مخملية ناعمة مع دبل شوت إسبريسو مركز.</p>
+                    </div>
+                    <div class="menu-price">3.25 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>سبانيش لاتيه ساخن</h3>
+                        <p>مزيج كريمي فاخر من الحليب المكثف والقهوة المختصة.</p>
+                    </div>
+                    <div class="menu-price">3.75 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>قهوة مقطرة V60</h3>
+                        <p>تقطير يدوي يبرز الإيحاءات الفاكهية والزهرية للمحصول.</p>
+                    </div>
+                    <div class="menu-price">3.50 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>كورتادو</h3>
+                        <p>توازن مثالي بين الإسبريسو القوي والحليب الدافئ.</p>
+                    </div>
+                    <div class="menu-price">2.75 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>قهوة تركية بالهيل</h3>
+                        <p>محضرة على نار هادئة بطابع شرقي أصيل ولمسة هيل طازج.</p>
+                    </div>
+                    <div class="menu-price">2.00 د.أ</div>
+                </div>
+            </div>
+
+            <!-- قسم القهوة الباردة -->
+            <div id="cold" class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>آيس سبانيش لاتيه</h3>
+                        <p>الأكثر طلباً في نَفس؛ منعش، كريمي وبحلاوة موزونة.</p>
+                    </div>
+                    <div class="menu-price">3.75 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>آيس أمريكانو</h3>
+                        <p>جرعة منعشة من الإسبريسو فوق الثلج والماء المبرد.</p>
+                    </div>
+                    <div class="menu-price">2.75 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>كولد برو (Cold Brew)</h3>
+                        <p>قهوة منقوعة على البارد لمدة 18 ساعة بطعم سلس ومنعش.</p>
+                    </div>
+                    <div class="menu-price">3.75 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>آيس كراميل ماكياتو</h3>
+                        <p>طبقات من الحليب البارد والإسبريسو مع صوص كراميل منزلي.</p>
+                    </div>
+                    <div class="menu-price">4.00 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>آيس V60</h3>
+                        <p>تقطير يدوي مباشر على الثلج للحفاظ على نقاء النكهة.</p>
+                    </div>
+                    <div class="menu-price">3.75 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>آيس ماتشا لاتيه</h3>
+                        <p>ماتشا يابانية فاخرة مع الحليب البارد وخيار الفانيلا.</p>
+                    </div>
+                    <div class="menu-price">4.25 د.أ</div>
+                </div>
+            </div>
+
+            <!-- قسم الحلويات -->
+            <div id="desserts" class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>سان سيباستيان تشيزكيك</h3>
+                        <p>مخبوزة بطبقة كراميل خفيفة وتُقدم مع شوكولاتة بلجيكية دافئة.</p>
+                    </div>
+                    <div class="menu-price">4.50 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>تيراميسو نَفس</h3>
+                        <p>بسكويت مغمس بإسبريسو نَفس مع كريمة الماسكاربوني والكاكاو.</p>
+                    </div>
+                    <div class="menu-price">4.25 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>كوكيز محشوة شوكولاتة</h3>
+                        <p>مخبوزة طازجة يومياً، مقرمشة من الخارج وهشة من الداخل.</p>
+                    </div>
+                    <div class="menu-price">2.50 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>كيكة العسل الروسية</h3>
+                        <p>طبقات رقيقة من كيك العسل مع كريمة ناعمة ومتوازنة.</p>
+                    </div>
+                    <div class="menu-price">4.00 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>كرواسون لوز</h3>
+                        <p>مخبوز بالزبدة الفرنسية ومحشو بكريمة اللوز المحمص.</p>
+                    </div>
+                    <div class="menu-price">3.25 د.أ</div>
+                </div>
+                <div class="menu-card">
+                    <div class="menu-info">
+                        <h3>براونيز داكن</h3>
+                        <p>شوكولاتة داكنة غنية مع حبات الجوز المحمص.</p>
+                    </div>
+                    <div class="menu-price">3.00 د.أ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم عن المقهى + ساعات العمل -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">قصتنا</span>
+                <h2 class="section-title">عن قهوة نَفس</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>مساحتك الهادئة وسط صخب عمّان</h3>
+                    <p>
+                        وُلدت "قهوة نَفس" من شغف حقيقي بفن القهوة المختصة وحلم بخلق مكان يشبه البيت الدافئ؛ حيث يمكنك أن تبطئ وتيرة يومك، تستمتع برائحة البن الطازج، وتجد تركيزك للعمل أو لحديث دافئ مع الأصدقاء.
+                    </p>
+                    <p>
+                        نعمل مباشرة مع محامص موثوقة لنضمن لك حبوباً منتقاة بعناية من إثيوبيا، كولومبيا، والبرازيل، تُحضر بدقة على يد باريستا محترفين.
+                    </p>
+
+                    <div class="features-row">
+                        <div class="feature-box">
+                            <strong>100% مختصة</strong>
+                            <span>محاصيل موسمية فاخرة</span>
+                        </div>
+                        <div class="feature-box">
+                            <strong>أجواء عمل</strong>
+                            <span>واي فاي سريع وجلسات هادئة</span>
+                        </div>
+                        <div class="feature-box">
+                            <strong>حلويات طازجة</strong>
+                            <span>تُحضر وتُخبز يومياً</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hours-card">
+                    <h4>🕒 ساعات العمل</h4>
+                    <ul class="hours-list">
+                        <li>
+                            <span>الأحد - الأربعاء</span>
+                            <span class="hours-time">08:00 AM - 11:30 PM</span>
+                        </li>
+                        <li>
+                            <span>الخميس والسبت</span>
+                            <span class="hours-time">08:00 AM - 12:30 AM</span>
+                        </li>
+                        <li>
+                            <span>الجمعة</span>
+                            <span class="hours-time">01:30 PM - 12:30 AM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قسم الموقع وزر التواصل عبر واتساب -->
+    <section id="location">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">نسعد بزيارتكم</span>
+                <h2 class="section-title">الموقع والتواصل</h2>
+            </div>
+
+            <div class="location-grid">
+                <div class="location-card">
+                    <div>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div>
+                                <h4>العنوان</h4>
+                                <p>عمّان، عبدون - شارع الأميرة بسمة، بجانب حديقة عبدون (موقع وهمي)</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">📞</div>
+                            <div>
+                                <h4>الهاتف / واتساب</h4>
+                                <p dir="ltr" style="text-align: right;">+962 79 000 0000</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">✉️</div>
+                            <div>
+                                <h4>البريد الإلكتروني</h4>
+                                <p>hello@nafascoffee.jo</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/962790000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%82%D9%87%D9%88%D8%A9%20%D9%86%D9%8E%D9%81%D8%B3%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A3%D9%88%20%D8%A7%D9%84%D8%AD%D8%AC%D8%B2." target="_blank" class="btn btn-whatsapp">
+                        تواصل معنا عبر واتساب
+                    </a>
+                </div>
+
+                <div class="map-box">
+                    <iframe 
+                        title="موقع مقهى قهوة نَفس في عمّان"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=35.8650%2C31.9380%2C35.9150%2C31.9680&layer=mapnik&marker=31.9539%2C35.8900" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <p>© 2026 <span>قهوة نَفس | Nafas Coffee</span> — جميع الحقوق محفوظة • عمّان، الأردن</p>
+    </footer>
+
+    <!-- كود JavaScript التفاعلي -->
+    <script>
+        // التبديل بين تبويبات المنيو (قهوة ساخنة / باردة / حلويات)
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const menuGrids = document.querySelectorAll('.menu-grid');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                menuGrids.forEach(grid => grid.classList.remove('active'));
+
+                button.classList.add('active');
+                const targetId = button.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // فتح وإغلاق القائمة في شاشات الجوال
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // إغلاق القائمة تلقائياً عند الضغط على أي رابط في الجوال
+        document.querySelectorAll('#navLinks a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
